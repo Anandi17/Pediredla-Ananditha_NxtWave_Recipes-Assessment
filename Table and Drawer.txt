@@ -1,0 +1,33 @@
+import React, { useState, useEffect } from 'react';
+import axios from 'axios';
+import Rating from 'react-rating-stars-component';
+import { Drawer, Table } from '@material-ui/core';
+
+const RecipeTable = () => {
+  const [recipes, setRecipes] = useState([]);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(15);
+  const [total, setTotal] = useState(0);
+  const [selectedRecipe, setSelectedRecipe] = useState(null);
+
+  useEffect(() => {
+    axios.get(`/api/recipes?page=${page}&limit=${limit}`)
+      .then(res => {
+        setRecipes(res.data.data);
+        setTotal(res.data.total);
+      });
+  }, [page, limit]);
+
+  return (
+    <div className="p-4">
+      <Table>
+        {/* Render columns: Title, Cuisine, Rating (stars), Total Time, Serves */}
+      </Table>
+      <Drawer open={!!selectedRecipe} anchor="right">
+        {/* Render Title, Cuisine, Description, Total Time (expandable), Nutrients */}
+      </Drawer>
+      {/* Pagination controls */}
+      {recipes.length === 0 && <div>No results found</div>}
+    </div>
+  );
+};

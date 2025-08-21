@@ -1,0 +1,13 @@
+@GetMapping("/api/recipes/search")
+public ResponseEntity<Map<String, List<Recipe>>> searchRecipes(
+    @RequestParam(required = false) String calories,
+    @RequestParam(required = false) String title,
+    @RequestParam(required = false) String cuisine,
+    @RequestParam(required = false) String total_time,
+    @RequestParam(required = false) String rating) {
+  // Build query based on parameters
+  // Example for SQL: Use dynamic query with LIKE for title, etc.
+  // Example for MongoDB: Use $regex for title, $lte/$gte for numeric filters
+  List<Recipe> recipes = recipeService.searchRecipes(calories, title, cuisine, total_time, rating);
+  return ResponseEntity.ok(Map.of("data", recipes));
+}

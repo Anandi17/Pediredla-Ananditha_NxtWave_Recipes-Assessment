@@ -1,0 +1,8 @@
+const { MongoClient } = require('mongodb');
+async function insertRecipes(data) {
+  const client = new MongoClient('mongodb://localhost:27017');
+  await client.connect();
+  const db = client.db('recipes_db');
+  await db.collection('recipes').insertMany(Object.values(data));
+  await client.close();
+}

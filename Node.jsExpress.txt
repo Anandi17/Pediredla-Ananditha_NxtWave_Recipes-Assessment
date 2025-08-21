@@ -1,0 +1,13 @@
+app.get('/api/recipes', async (req, res) => {
+  const page = parseInt(req.query.page) || 1;
+  const limit = parseInt(req.query.limit) || 10;
+  const skip = (page - 1) * limit;
+  const recipes = await db.collection('recipes')
+    .find()
+    .sort({ rating: -1 })
+    .skip(skip)
+    .limit(limit)
+    .toArray();
+  const total = await db.collection('recipes').countDocuments();
+  res.json({ page, limit, total, data: recipes });
+});

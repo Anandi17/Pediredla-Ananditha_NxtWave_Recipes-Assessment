@@ -1,0 +1,5 @@
+GET /api/recipes?page=1&limit=10
+Response: { "page": 1, "limit": 10, "total": 8450, "data": [...] }
+
+GET /api/recipes/search?calories=<=400&title=pie&rating=>=4.5
+Response: { "data": [...] }
